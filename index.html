@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#10131d" />
+  <title>مساحتي | العادات والمال</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="ambient ambient-a"></div><div class="ambient ambient-b"></div>
+  <main class="shell">
+    <header class="topbar">
+      <a class="brand" href="#"><span class="brand-mark">م</span><span><b>مساحتي</b><small>نظامك الشخصي</small></span></a>
+      <div class="top-actions">
+        <span id="user-email" class="user-email"></span>
+        <button id="logout-btn" class="button ghost hidden">تسجيل الخروج</button>
+      </div>
+    </header>
+
+    <section id="auth-view" class="auth-layout">
+      <div class="hero-copy">
+        <p class="eyebrow">YOUR PERSONAL SPACE</p>
+        <h1>رتّب يومك.<br><span>وافهم أموالك.</span></h1>
+        <p class="muted lead">مكان واحد تتابع فيه عاداتك، عبادتك، دخلك ومصاريفك — بهدوء وبدون تعقيد.</p>
+        <div class="feature-pills"><span>◈ عادات يومية</span><span>◈ متابعة مالية</span><span>◈ بياناتك خاصة</span></div>
+      </div>
+      <div class="panel auth-card">
+        <div class="panel-heading"><div><p class="eyebrow">WELCOME</p><h2 id="auth-title">أهلاً بك</h2></div><span class="icon-bubble">✦</span></div>
+        <p class="muted" id="auth-subtitle">سجّل الدخول أو أنشئ حسابك للبدء.</p>
+        <form id="auth-form">
+          <label>البريد الإلكتروني<input id="email" type="email" autocomplete="email" placeholder="name@example.com" required></label>
+          <label>كلمة المرور<input id="password" type="password" autocomplete="current-password" minlength="8" placeholder="8 أحرف على الأقل" required></label>
+          <button class="button primary full" id="auth-submit" type="submit">تسجيل الدخول</button>
+        </form>
+        <button id="auth-toggle" class="text-button">إنشاء حساب جديد</button>
+        <p class="tiny muted">يتطلب ربط المشروع بخدمة Supabase المجانية. لا تضع كلمة مرور البنك هنا.</p>
+      </div>
+    </section>
+
+    <section id="app-view" class="hidden">
+      <div class="welcome-row">
+        <div><p class="eyebrow" id="today-label">مساحتك اليومية</p><h1 id="greeting">أهلاً بك 👋</h1><p class="muted">خطوات صغيرة تتراكم وتصنع فرقاً.</p></div>
+        <div class="date-chip" id="today-date"></div>
+      </div>
+      <nav class="tabs">
+        <button class="tab active" data-tab="overview">نظرة عامة</button>
+        <button class="tab" data-tab="habits">العادات</button>
+        <button class="tab" data-tab="money">الأموال</button>
+      </nav>
+
+      <section id="tab-overview" class="tab-panel">
+        <div class="stats-grid">
+          <article class="stat-card"><span class="stat-label">إنجاز العادات اليوم</span><strong id="overview-habits">0/0</strong><small id="overview-habits-note">ابدأ بعادة واحدة</small></article>
+          <article class="stat-card"><span class="stat-label">دخل هذا الشهر</span><strong id="overview-income">0 ر.س</strong><small>المبالغ المسجلة كدخل</small></article>
+          <article class="stat-card"><span class="stat-label">مصروفات هذا الشهر</span><strong id="overview-expenses">0 ر.س</strong><small>المبالغ المسجلة كمصروف</small></article>
+          <article class="stat-card accent-card"><span class="stat-label">صافي هذا الشهر</span><strong id="overview-net">0 ر.س</strong><small>الدخل ناقص المصروفات</small></article>
+        </div>
+        <div class="content-grid">
+          <article class="panel">
+            <div class="section-head"><div><p class="eyebrow">DAILY FOCUS</p><h2>عادات اليوم</h2></div><button class="small-link" data-go="habits">عرض الكل ←</button></div>
+            <div id="overview-habit-list" class="habit-list"></div>
+          </article>
+          <article class="panel">
+            <div class="section-head"><div><p class="eyebrow">MONTHLY SNAPSHOT</p><h2>ملخص مالي</h2></div><button class="small-link" data-go="money">التفاصيل ←</button></div>
+            <div class="money-summary">
+              <div><span>الدخل</span><b id="snapshot-income">0 ر.س</b></div>
+              <div><span>المصروفات</span><b id="snapshot-expenses">0 ر.س</b></div>
+              <div><span>الصافي</span><b id="snapshot-net">0 ر.س</b></div>
+            </div>
+            <p class="muted tiny">أضف العمليات في صفحة الأموال لتظهر هنا.</p>
+          </article>
+        </div>
+        <article id="backup-notice" class="backup-notice hidden">
+          <div><b>حان وقت النسخة الاحتياطية الشهرية</b><p>نزّل نسخة من بياناتك واحفظها في مكان آمن.</p></div>
+          <button id="backup-now" class="button secondary">تنزيل النسخة</button>
+        </article>
+      </section>
+
+      <section id="tab-habits" class="tab-panel hidden">
+        <div class="section-head page-head"><div><p class="eyebrow">BUILD YOUR ROUTINE</p><h2>متابعة العادات</h2><p class="muted">علّم على العادة بعد إنجازها. سجلك محفوظ في حسابك.</p></div></div>
+        <div class="habit-layout">
+          <article class="panel">
+            <div class="section-head"><h3>عادات اليوم</h3><span class="date-chip" id="habit-date"></span></div>
+            <div id="habit-list" class="habit-list"></div>
+            <form id="add-habit-form" class="inline-form"><input id="new-habit" maxlength="70" placeholder="أضف عادة جديدة..." required><button class="button primary" type="submit">إضافة</button></form>
+          </article>
+          <article class="panel">
+            <p class="eyebrow">TODAY'S PROGRESS</p><h3>إنجازك اليوم</h3>
+            <div class="progress-ring-wrap"><div class="progress-ring" id="progress-ring"><div><b id="progress-percent">0%</b><small>مكتمل</small></div></div></div>
+            <div class="progress-meta"><span>العادات المكتملة</span><b id="progress-count">0 من 0</b></div>
+            <p class="muted tiny">الاستمرارية أهم من الكمال. إذا فاتك يوم، ارجع في اليوم التالي.</p>
+          </article>
+        </div>
+      </section>
+
+      <section id="tab-money" class="tab-panel hidden">
+        <div class="section-head page-head"><div><p class="eyebrow">PERSONAL FINANCE</p><h2>إدارة الأموال</h2><p class="muted">سجّل دخلك ومصاريفك وتابع أين تذهب أموالك.</p></div></div>
+        <div class="stats-grid money-stats">
+          <article class="stat-card"><span class="stat-label">الدخل</span><strong id="money-income">0 ر.س</strong></article>
+          <article class="stat-card"><span class="stat-label">المصروفات</span><strong id="money-expenses">0 ر.س</strong></article>
+          <article class="stat-card accent-card"><span class="stat-label">الصافي</span><strong id="money-net">0 ر.س</strong></article>
+        </div>
+        <div class="money-layout">
+          <article class="panel">
+            <div class="section-head"><h3>إضافة عملية</h3></div>
+            <form id="transaction-form" class="form-stack">
+              <div class="type-switch"><label><input type="radio" name="tx-type" value="expense" checked><span>مصروف</span></label><label><input type="radio" name="tx-type" value="income"><span>دخل</span></label></div>
+              <label>المبلغ (ريال سعودي)<input id="tx-amount" type="number" min="0.01" step="0.01" placeholder="مثلاً 85" required></label>
+              <label>التصنيف<select id="tx-category"><option>مطاعم ومقاهي</option><option>مقاضي</option><option>سيارة ومواصلات</option><option>فواتير</option><option>نادي وصحة</option><option>تسوق</option><option>سكن</option><option>راتب</option><option>دخل جانبي</option><option>أخرى</option></select></label>
+              <label>التاريخ<input id="tx-date" type="date" required></label>
+              <label>ملاحظة (اختياري)<input id="tx-note" maxlength="120" placeholder="تفاصيل مختصرة"></label>
+              <button class="button primary full" type="submit">حفظ العملية</button>
+            </form>
+          </article>
+          <article class="panel">
+            <div class="section-head"><div><h3>آخر العمليات</h3><p class="muted tiny">عمليات الشهر الحالي</p></div><button id="export-csv" class="small-link">تصدير CSV</button></div>
+            <div id="transaction-list" class="transaction-list"></div>
+          </article>
+        </div>
+      </section>
+    </section>
+    <footer><span>مساحتي © <span id="year"></span></span><span>بياناتك ملكك — صدّر نسخة احتياطية بانتظام</span></footer>
+    <div id="toast" class="toast hidden" role="status"></div>
+  </main>
+  <script src="config.js"></script>
+  <script type="module" src="app.js"></script>
+</body>
+</html>
